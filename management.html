@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> StudyBeam — Study Hub</title>
+<title>StudyBeam — Management Level</title>
 <style>
 :root{
   --paper:#f4f1eb;--paper-deep:#ece8de;--card:#fffef8;
@@ -232,21 +232,21 @@ button{font-family:inherit;cursor:pointer}
   .home-wrap{padding:22px 14px 60px}
   .stage{padding:18px 14px 60px}
 }
-</style>
-<link rel="stylesheet" href="theme.css">
+:root{--paper:#f5f7fb;--paper-deep:#eaeef6;--card:#fff;--ink:#101c3d;--ink-soft:#3c4867;--muted:#6b7693;--line:#dae0ec;--gold:#e0a21a;--gold-deep:#8a5f00;--gold-pale:#fdf0cc}
+.sbn{display:flex;gap:4px}.sbn a{color:#dfe5f5;text-decoration:none;padding:5px 10px;border-radius:6px;font-size:.8rem}.sbn a.on,.sbn a:hover{background:#ffffff22}
+@media(max-width:600px){.topbar{flex-wrap:wrap}.subject-bar{position:static}.rail{top:0}}</style>
 </head>
 <body>
-<nav class="sbnav" aria-label="Levels"><b>StudyBeam</b><a href="index.html">Home</a><a href="management.html" aria-current="page">Management</a><a href="strategic.html">Strategic</a></nav>
 <!-- ── TOP BAR ── -->
 <div class="topbar">
   <div class="brand" onclick="goHome()">
-    <div class="seal">ML</div>
+    <div class="seal">SB</div>
     <div class="bt">
       <div class="t1"> Management Level</div>
       <div class="t2" id="activeSubTitle">Study Hub</div>
     </div>
   </div>
-  <div class="topbar-right">
+  <div class="topbar-right"><nav class="sbn"><a href="index.html">Home</a><a href="management.html" class=on>Management</a><a href="strategic.html">Strategic</a></nav>
     <div class="op-wrap" id="progressWrap" style="display:none">
       <div class="op-track"><div class="op-fill" id="overallFill" style="width:0%"></div></div>
       <span class="op-label" id="overallLabel"></span>
@@ -1407,7 +1407,6 @@ function render(){
 // ═══════════════════════════════════════════════════════
 updateAllBadges();
 render();
-if(SUBJECTS[location.hash.slice(1)]) switchSubject(location.hash.slice(1));
 
 </script>
 </body>

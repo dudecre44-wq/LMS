@@ -1,37 +1,9 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyBeam — Study Hub</title><link rel="stylesheet" href="theme.css">
-<style>
-main{max-width:1040px;margin:auto;padding:32px 18px}
-h1{margin:0 0 6px;font-size:28px}p{color:var(--sb-muted);margin:0 0 24px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:760px){.split{grid-template-columns:1fr}}
-section{background:#fff;border:1px solid var(--sb-line);border-top:5px solid var(--c);border-radius:10px;padding:22px}
-h2{margin:0 0 14px;font-size:21px}
-.bar{height:8px;background:#e9edf3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
-small{color:var(--sb-muted);font-variant-numeric:tabular-nums}
-.row{display:block;text-decoration:none;color:inherit;padding:12px 0;border-top:1px solid var(--sb-line)}
-.row span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:14px}
-.go{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:6px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
-</style></head><body>
-<nav class="sbnav" aria-label="Levels"><b>StudyBeam</b><a href="index.html" aria-current="page">Home</a><a href="management.html">Management</a><a href="strategic.html">Strategic</a></nav>
-<main><h1>Your CIMA study hub</h1><p>Choose a level. Progress is saved in this browser.</p><div class="split" id="split"></div></main>
-<script>
-const SL={"A": ["m1t1", "m1t2", "m1t3", "m2t1", "m2t2", "m2t3", "m2t4", "m2t5", "m2t6", "m2t7", "m2t8", "m2t9", "m2t13", "m2t14", "p2t1", "p2t2", "m2t10", "m2t11", "m2t12", "m2t17", "m2t18", "m3t1", "m3t2", "m3t3", "m3t4", "m3t5", "f4t6", "f4t7", "f4t8", "f4t9", "f4t10", "m4t1", "m4t2", "m4t8", "m4t9", "m4t10", "m4t11", "m4t12", "m4t13", "m4t14"], "B": ["m1t4", "f1t1", "f1t2", "f1t3", "f1t4", "m1t5", "m1t6", "m1t7", "m1t8", "m1t9", "m1t10", "m1t11", "m1t12", "m1t13", "m1t15", "m1t16", "m1t17", "m1t18", "m1t19", "m2t15", "m2t16", "m4t3", "m4t4", "m4t5", "m4t6", "m4t7", "f1t6", "f3t1", "f3t2", "f3t3"], "C": ["f1t5", "f2t1", "f2t2", "f2t3", "f2t4", "f2t5", "f2t6", "f2t7", "f2t8", "f2t9", "f2t10", "f2t11", "f4t1", "f4t2", "f4t3", "f4t4", "f4t5"], "D": ["p1t1", "p1t2", "p1t3", "p1t4", "p1t5", "p1t6", "p1t7", "p1t8", "p2t4", "p3t1", "p3t2", "p3t3", "p3t4", "f3t4", "f3t5"], "E": ["p2t3", "p4t1", "p4t2", "p4t3", "p4t4", "p4t5", "p4t6", "p4t7", "p4t8", "p4t9", "p4t10"]};
-function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-const bar=(d,t)=>`<div class="bar"><i style="width:${t?d/t*100:0}%"></i></div>`;
-function level(name,page,color,rows){
-  const d=rows.reduce((a,r)=>a+r[2],0),t=rows.reduce((a,r)=>a+r[3],0);
-  return `<section style="--c:var(${color})"><h2>${name}</h2>${bar(d,t)}<small>${d} of ${t} completed (${Math.round(d/t*100)}%)</small>
-  <div style="margin-top:14px">${rows.map(r=>`<a class="row" href="${page}#${r[0]}"><span>${r[1]}<small>${r[2]}/${r[3]}</small></span>${bar(r[2],r[3])}</a>`).join('')}</div>
-  <a class="go" href="${page}">Open ${name}</a></section>`;
-}
-function draw(){
-  const ml=[['E2','E2 Enterprise Management','_e2',27],['F2','F2 Financial Reporting','_f2',30],['P2','P2 Management Accounting','_p2',50],['Revision','Revision','_Revision',12]]
-    .map(([c,n,k,t])=>[c,n,Math.min(read(k+'_done',[]).length,t),t]);
-  const seen=new Set(read('cima_scs_progress_v1',{}).visitedTopics);
-  const sl=Object.entries(SL).map(([a,ids])=>[a,'Core activity '+a,ids.filter(i=>seen.has(i)).length,ids.length]);
-  document.getElementById('split').innerHTML=level('Management Level','management.html','--sb-ml',ml)+level('Strategic Level','strategic.html','--sb-sl',sl);
-}
-addEventListener('pageshow',draw);
-</script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyBeam — Study Hub</title><style>
+body{margin:0;font:16px/1.6 'Segoe UI',system-ui,sans-serif;background:#f5f7fb;color:#101c3d}header{background:#101c3d;color:#fff;padding:14px 6vw 80px}.top{display:flex;justify-content:space-between;flex-wrap:wrap}.sbn a{color:#dfe5f5;margin-left:18px;text-decoration:none}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;max-width:15ch;margin:70px 0 12px}header p{color:#c3cce6;max-width:52ch}main{max-width:960px;margin:-40px auto 60px;padding:0 20px;position:relative}
+header{background:linear-gradient(105deg,#101c3d 55%,#263b70 80%,#e0a21a 140%)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.lv{background:#fff;border:1px solid #dae0ec;border-top:5px solid #e0a21a;border-radius:10px;padding:22px;color:inherit;text-decoration:none}.lv:hover,.lv:focus-visible{box-shadow:0 12px 30px #101c3d25}.tr{height:6px;background:#eaeef6}.tr i{display:block;height:100%;width:0;background:#e0a21a}h3{margin:36px 0 4px}</style>
+<header><div class="top"><b>StudyBeam</b><nav class="sbn"><a href="index.html" class=on>Home</a><a href="management.html">Management</a><a href="strategic.html">Strategic</a></nav></div><h1>Study clearly, from management to strategy</h1><p>Lesson summaries, practice questions and saved progress for both levels.</p></header><main><div class="g">
+<a class="lv" href="management.html" data-k="_e2,_f2,_p2,_Revision" data-n="119"><h2>Management Level</h2><p>E2 Enterprise Management, F2 Financial Reporting, P2 Management Accounting and revision</p><div class="tr"><i></i></div><span></span></a>
+<a class="lv" href="strategic.html" data-k="_e3,_f3,_p3,_Revision3" data-n="125"><h2>Strategic Level</h2><p>E3 Strategic Management, F3 Financial Strategy, P3 Risk Management and revision</p><div class="tr"><i></i></div><span></span></a>
+</div><h3>Read the theory</h3><p>Each lesson sets out the key ideas under clear headings.</p><h3>Test yourself</h3><p>Open a question to check your answer.</p><h3>Pick up where you left off</h3><p>Lessons unlock in order, and progress is saved in this browser.</p></main>
+<script>document.querySelectorAll('.lv').forEach(c=>{let d=0;c.dataset.k.split(',').forEach(k=>{try{d+=JSON.parse(localStorage.getItem(k+'_done')||'[]').length}catch(e){}});c.querySelector('i').style.width=d/c.dataset.n*100+'%';c.querySelector('span').textContent=d+' of '+c.dataset.n+' lessons done'})</script></html>
